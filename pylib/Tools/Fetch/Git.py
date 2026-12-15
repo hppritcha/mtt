@@ -14,7 +14,6 @@
 import os, shutil
 from urllib.parse import urlparse
 from FetchMTTTool import *
-from distutils.spawn import find_executable
 
 ## @addtogroup Tools
 # @{
@@ -60,12 +59,12 @@ class Git(FetchMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -157,7 +156,7 @@ class Git(FetchMTTTool):
             return
 
         # now look for the executable in our path
-        if not find_executable("git"):
+        if not shutil.which("git"):
             log['status'] = 1
             log['stderr'] = "Executable git not found"
             return
