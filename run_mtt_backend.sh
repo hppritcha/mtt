@@ -13,7 +13,10 @@ echo "Hello there"
 #module use --append $HOME/spack/share/spack/modules/cray-sles15-zen3
 #module load python-3.9.13-gcc-11.2.0-xn5ccoy
 #module load libevent/2.1.12-gcc-11.2.0-ejszl5p
-#
+
+. $HOME/spack/share/spack/setup-env.sh
+module load python/3.10.19-gcc-13.4.0-ay7io2c
+
 python -m venv $HOME/mtt_env
 source $HOME/mtt_env/bin/activate
 
